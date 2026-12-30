@@ -13,7 +13,7 @@
   color-scheme: light only;
   --espresso:#2A1A10; --espresso-2:#3D2819; --espresso-linie:#5C4130;
   --kruste:#6B3416; --weizen:#E8B872; --mehl:#FBF6EC; --sand:#F2E6D2; --linie:#EADBC2;
-  --tomate:#C8402A; --tomate-dunkel:#B23A26; --orange:#D07A45; --text:#5A4636; --papier:#FFFFFF;
+  --weizen-hell:#F7E7CB; --tomate:#C8402A; --tomate-dunkel:#B23A26; --orange:#D07A45; --text:#5A4636; --papier:#FFFFFF;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
@@ -26,17 +26,17 @@ p,h1,h2,h3{margin:0}
 
 /* ===== Bildschirm 1: Brötchenkarte ===== */
 .s1{display:grid;grid-template-columns:640px 1fr;grid-template-rows:1080px;height:100%}
-.s1-links{background:var(--espresso);color:var(--mehl);display:flex;flex-direction:column;padding:48px 56px 40px;gap:24px;position:relative}
+.s1-links{background:var(--weizen-hell);color:var(--espresso);display:flex;flex-direction:column;padding:48px 56px 40px;gap:24px;position:relative}
 .s1-logo{width:300px;height:auto;display:block}
 .s1-titel{font-size:76px;line-height:1;white-space:nowrap}
-.s1-foto{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:var(--espresso-2)}
+.s1-foto{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:var(--sand);box-shadow:0 10px 30px rgba(107,52,22,.14)}
 .s1-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
 .s1-foto img.an{opacity:1;animation:zoom 9s ease-out forwards}
 .s1-schild{position:absolute;left:20px;bottom:20px;right:20px;background:var(--papier);color:var(--espresso);border-radius:14px;padding:16px 22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .s1-schild b{font-family:'Zilla Slab',Georgia,serif;font-size:32px;font-weight:700;line-height:1.15}
 .s1-schild span{font-size:34px;font-weight:800;white-space:nowrap}
-.s1-fuss{display:flex;flex-direction:column;gap:6px;font-size:22px;line-height:1.35;color:#F2DFBF}
-.s1-fuss strong{font-weight:700;color:var(--mehl)}
+.s1-fuss{display:flex;flex-direction:column;gap:6px;font-size:22px;line-height:1.35;color:var(--text)}
+.s1-fuss strong{font-weight:700;color:var(--espresso)}
 .s1-rechts{padding:42px 60px 30px;display:flex;flex-direction:column;gap:18px}
 .s1-kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .s1-kopf h1{font-size:66px;line-height:1}
@@ -65,6 +65,7 @@ p,h1,h2,h3{margin:0}
 .folie{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
 .folie.an{opacity:1}
 .f-dunkel{background:var(--espresso);color:var(--mehl)}
+.f-hell{background:var(--mehl);color:var(--espresso)}
 .f-tomate{background:var(--tomate);color:var(--papier)}
 .f-mehl{background:var(--mehl);color:var(--espresso)}
 .f-sand{background:var(--sand);color:var(--espresso)}
@@ -76,23 +77,23 @@ p,h1,h2,h3{margin:0}
 .mt{display:grid;grid-template-columns:1fr 600px;height:100%}
 .mt-l{padding:72px 80px 64px;display:flex;flex-direction:column;justify-content:space-between}
 .mt-heute{display:flex;flex-direction:column;gap:20px}
-.mt-heute .label{color:var(--orange)}
+.mt-heute .label{color:var(--tomate)}
 .mt-gericht{font-family:'Zilla Slab',Georgia,serif;font-weight:700;font-size:96px;line-height:1;letter-spacing:-.015em;max-width:1100px}
-.mt-beilage{font-size:40px;line-height:1.25;color:#F2DFBF;max-width:1050px}
+.mt-beilage{font-size:40px;line-height:1.25;color:var(--text);max-width:1050px}
 .mt-preis{display:flex;align-items:center;gap:32px}
 .mt-preis .betrag{background:var(--tomate);color:var(--papier);font-size:84px;font-weight:800;letter-spacing:-.02em;padding:8px 36px;border-radius:14px;line-height:1.15}
-.mt-preis .info{font-size:30px;line-height:1.35;color:#F2DFBF}
-.mt-preis .info b{font-weight:700;color:var(--mehl)}
-.mt-r{background:var(--espresso-2);padding:72px 48px 64px;display:flex;flex-direction:column;gap:14px}
-.mt-r .label{color:#F2DFBF;margin-bottom:6px}
-.tag{border-radius:14px;padding:16px 22px;display:flex;flex-direction:column;gap:3px;border:1px solid var(--espresso-linie)}
-.tag .t{font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.mt-preis .info{font-size:30px;line-height:1.35;color:var(--text)}
+.mt-preis .info b{font-weight:700;color:var(--espresso)}
+.mt-r{background:var(--weizen-hell);padding:72px 48px 64px;display:flex;flex-direction:column;gap:14px}
+.mt-r .label{color:var(--kruste);margin-bottom:6px}
+.tag{border-radius:14px;padding:16px 22px;display:flex;flex-direction:column;gap:3px;background:var(--papier);border:1px solid var(--linie)}
+.tag .t{font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tomate)}
 .tag .g{font-family:'Zilla Slab',Georgia,serif;font-size:28px;font-weight:700;line-height:1.12}
-.tag .b{font-size:18px;color:#F2DFBF;line-height:1.3}
-.tag .x{font-size:18px;font-weight:700;color:var(--weizen)}
-.tag.heute{background:var(--tomate);border-color:var(--tomate)}
+.tag .b{font-size:18px;color:var(--text);line-height:1.3}
+.tag .x{font-size:18px;font-weight:700;color:var(--tomate)}
+.tag.heute{background:var(--tomate);border-color:var(--tomate);color:var(--papier);box-shadow:0 10px 24px rgba(200,64,42,.25)}
 .tag.heute .t,.tag.heute .b,.tag.heute .x{color:var(--papier)}
-.tag.vorbei{opacity:.45}
+.tag.vorbei{opacity:.5}
 
 /* Fotofolie */
 .foto-voll{position:absolute;inset:0;overflow:hidden}
@@ -272,7 +273,7 @@ const FOLIE_FEST = Q.get('folie');            // zum Testen: Folie festhalten
 const ZEIT_TEST = Q.get('zeit');              // zum Testen: z. B. 2027-01-13T10:30
 const WT = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const WTK = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-const LOGO = 'img/rude-logo.svg', LOGO_NEG = 'img/rude-logo-negativ.svg', LOGO_CLAIM_NEG = 'img/rude-logo-claim-negativ.svg';
+const LOGO = 'img/rude-logo.svg', LOGO_NEG = 'img/rude-logo-negativ.svg', LOGO_CLAIM = 'img/rude-logo-claim.svg', LOGO_CLAIM_NEG = 'img/rude-logo-claim-negativ.svg';
 
 function jetzt(){
   if (ZEIT_TEST) return new Date(ZEIT_TEST);
@@ -357,8 +358,8 @@ function baueKarte(){
   document.getElementById('buehne').innerHTML =
   '<div class="s1">' +
     '<aside class="s1-links">' +
-      '<img class="s1-logo" src="' + LOGO_CLAIM_NEG + '" alt="Brötchenservice Rude – Belegte Brötchen & Mehr">' +
-      '<p class="s1-titel z">Frisch belegt<span class="punkt">.</span></p>' +
+      '<img class="s1-logo" src="' + LOGO_CLAIM + '" alt="Brötchenservice Rude – Belegte Brötchen & Mehr">' +
+      '<p class="s1-titel z">Frisch belegt<span class="punkt" style="color:var(--tomate)">.</span></p>' +
       '<div class="s1-foto" id="fotos">' + fotos +
         '<div class="s1-schild"><b id="foto-name"></b><span id="foto-preis"></span></div></div>' +
       '<div class="s1-fuss"><p><strong>Ab ' + DATEN.vorbestellenAb + ' Brötchen</strong> bitte einen Tag vorher bestellen.</p><p>Bestell-Telefon ab 4 Uhr: <strong>' + DATEN.telefon + '</strong></p></div>' +
@@ -391,11 +392,11 @@ function baueKarte(){
 function folieMittag(){
   const d = jetzt(), m = mittagsInfo(d);
   if (!m.eintrag) {
-    return '<div class="folie f-dunkel"><div class="mt-l" style="height:100%">' +
+    return '<div class="folie f-hell"><div class="mt-l" style="height:100%">' +
       '<p class="gross">mittagstisch<span class="punkt">.</span></p>' +
       '<p class="mt-beilage">Jeden Werktag ein frisch gekochtes Gericht. Die Monatskarte liegt an der Theke.</p>' +
       '<div class="mt-preis"><span class="betrag">' + DATEN.mittagPreis + ' €</span><p class="info"><b>Mo–Fr 11–13 Uhr</b><br>im Laden oder geliefert</p></div>' +
-      '</div><img class="logo-ecke" src="' + LOGO_NEG + '" alt="rude."></div>';
+      '</div><img class="logo-ecke" src="' + LOGO + '" alt="rude."></div>';
   }
   const [dt, g, b, pr] = m.eintrag;
   const preis = pr || DATEN.mittagPreis;
@@ -404,9 +405,9 @@ function folieMittag(){
     return '<div class="tag' + cls + '"><span class="t">' + WTK[wochentag(wd)] + ' ' + datumKurz(wd) + '</span><span class="g">' + esc(wg) + '</span>' +
       (wb ? '<span class="b">' + esc(wb) + '</span>' : '') + (wp ? '<span class="x">' + esc(wp) + ' €</span>' : '') + '</div>';
   }).join('');
-  return '<div class="folie f-dunkel"><div class="mt">' +
+  return '<div class="folie f-hell"><div class="mt">' +
     '<div class="mt-l">' +
-      '<p class="gross">mittagstisch<span class="punkt">.</span></p>' +
+      '<p class="gross">mittagstisch<span class="punkt" style="color:var(--tomate)">.</span></p>' +
       '<div class="mt-heute"><p class="label">' + esc(m.wann) + '</p><p class="mt-gericht">' + esc(g) + '</p>' + (b ? '<p class="mt-beilage">' + esc(b) + '</p>' : '') + '</div>' +
       '<div class="mt-preis"><span class="betrag">' + preis + ' €</span><p class="info"><b>Mo–Fr 11–13 Uhr · frisch gekocht</b><br>Zum Mitnehmen oder wir bringen’s vorbei.</p></div>' +
     '</div>' +
