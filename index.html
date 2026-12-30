@@ -43,6 +43,7 @@ p,h1,h2,h3{margin:0}
 .s1-kopf .label{color:var(--tomate);margin-bottom:12px}
 .status{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;background:var(--papier);border:1px solid var(--linie);border-radius:9999px;padding:12px 24px;white-space:nowrap}
 .status i{width:14px;height:14px;border-radius:9999px;background:var(--tomate);display:block;animation:puls 2.4s ease-in-out infinite}
+.status.offen i{background:#3F8A2E}
 .sorten{display:flex;gap:28px;font-size:22px;color:var(--text);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:14px 0}
 .sorten b{color:var(--tomate-dunkel);font-weight:700}
 .spalten{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,1.1fr);gap:0 40px;flex:1;min-height:0}
@@ -364,7 +365,7 @@ function baueKarte(){
     '</aside>' +
     '<section class="s1-rechts">' +
       '<div class="s1-kopf"><div><p class="label">Brötchenservice Rude · halbe Brötchen</p><h1 class="z">Belegte Brötchen & Schnitten</h1></div>' +
-        '<div class="status"><i></i><span id="status"></span></div></div>' +
+        '<div class="status" id="status-box"><i></i><span id="status"></span></div></div>' +
       '<div class="sorten"><span>Weizenbrötchen</span><span>Bauernbrötchen <b>+0,10 €</b></span><span>Mehrkorn <b>+0,20 €</b></span><span style="margin-left:auto">Gern auch ohne Zwiebeln oder ohne Butter.</span></div>' +
       '<div class="spalten"><div>' + sp[1] + '</div><div>' + sp[2] + '</div><div>' + sp[3] + '</div></div>' +
       '<div class="s1-unten"><span class="legende"><span class="v">v</span>vegetarisch<span class="v vegan">vg</span>vegan · Allergene? Frag uns an der Theke.</span><span>Mittagstisch Mo–Fr 11–13 Uhr · ' + DATEN.mittagPreis + ' €</span></div>' +
@@ -382,7 +383,7 @@ function baueKarte(){
   };
   zeige();
   setInterval(() => { i = (i+1) % DATEN.belagFotos.length; zeige(); }, 7000);
-  const st = () => document.getElementById('status').textContent = statusText(jetzt());
+  const st = () => { const d = jetzt(), ph = phase(d); document.getElementById('status').textContent = statusText(d); document.getElementById('status-box').classList.toggle('offen', ph === 'broetchen' || ph === 'mittag'); };
   st(); setInterval(st, 30000);
 }
 
