@@ -45,7 +45,7 @@ p,h1,h2,h3{margin:0}
 .status i{width:14px;height:14px;border-radius:9999px;background:var(--tomate);display:block;animation:puls 2.4s ease-in-out infinite}
 .sorten{display:flex;gap:28px;font-size:22px;color:var(--text);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:14px 0}
 .sorten b{color:var(--tomate-dunkel);font-weight:700}
-.spalten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;flex:1;min-height:0}
+.spalten{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,1.1fr);gap:0 40px;flex:1;min-height:0}
 .gruppe{display:flex;flex-direction:column;margin-bottom:14px}
 .gruppe .label{color:var(--tomate);font-size:18px;margin-bottom:6px}
 .zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:6px 0;border-bottom:1px solid var(--linie)}
@@ -55,7 +55,7 @@ p,h1,h2,h3{margin:0}
 .zeile .p{font-size:26px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:10px}
 .v{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:9999px;background:#E3EDD8;color:#3F6B2A;border:1.5px solid #7FA35F;font-family:'Figtree',system-ui,sans-serif;font-size:14px;font-weight:800;line-height:1}
 .v.vegan{background:#4E7A35;color:#FFFFFF;border-color:#4E7A35}
-.v.neu{background:var(--tomate);color:var(--papier);border-color:var(--tomate);letter-spacing:.06em;height:22px;font-size:12px;margin-right:8px;vertical-align:1px}
+.v.neu{background:var(--tomate);color:var(--papier);border-color:var(--tomate);letter-spacing:.06em;height:24px;font-size:13px;margin-right:10px;vertical-align:4px}
 .s1-unten{display:flex;justify-content:space-between;gap:24px;font-size:20px;color:var(--text)}
 .s1-unten .legende{display:flex;align-items:center;gap:8px}
 .s1-unten .legende .v:not(:first-child){margin-left:12px}
@@ -348,7 +348,7 @@ function baueKarte(){
     let h = '<div class="gruppe"><p class="label">' + esc(g.gruppe) + '</p>';
     g.belaege.forEach(([n, d, p, o]) => {
       o = o || {};
-      h += '<div class="zeile"><p class="n">' + esc(n) + '</p><p class="p">' + vMarke(o.v) + '<span>' + esc(p) + ' €</span></p>' + (d || o.neu ? '<p class="d">' + (o.neu ? '<span class="v neu">NEU</span>' : '') + esc(d) + '</p>' : '') + '</div>';
+      h += '<div class="zeile"><p class="n">' + (o.neu ? '<span class="v neu">NEU</span>' : '') + esc(n) + '</p><p class="p">' + vMarke(o.v) + '<span>' + esc(p) + ' €</span></p>' + (d ? '<p class="d">' + esc(d) + '</p>' : '') + '</div>';
     });
     sp[g.spalte] += h + '</div>';
   });
