@@ -37,7 +37,7 @@ p,h1,h2,h3{margin:0}
 .s1-schild span{font-size:34px;font-weight:800;white-space:nowrap}
 .s1-fuss{display:flex;flex-direction:column;gap:6px;font-size:22px;line-height:1.35;color:#F2DFBF}
 .s1-fuss strong{font-weight:700;color:var(--mehl)}
-.s1-rechts{padding:46px 60px 34px;display:flex;flex-direction:column;gap:20px}
+.s1-rechts{padding:42px 60px 30px;display:flex;flex-direction:column;gap:18px}
 .s1-kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .s1-kopf h1{font-size:66px;line-height:1}
 .s1-kopf .label{color:var(--tomate);margin-bottom:12px}
@@ -46,14 +46,15 @@ p,h1,h2,h3{margin:0}
 .sorten{display:flex;gap:28px;font-size:22px;color:var(--text);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:14px 0}
 .sorten b{color:var(--tomate-dunkel);font-weight:700}
 .spalten{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:0 44px;flex:1;min-height:0}
-.gruppe{display:flex;flex-direction:column;margin-bottom:18px}
+.gruppe{display:flex;flex-direction:column;margin-bottom:14px}
 .gruppe .label{color:var(--tomate);font-size:18px;margin-bottom:6px}
-.zeile{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid var(--linie)}
+.zeile{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0;border-bottom:1px solid var(--linie)}
 .zeile:last-child{border-bottom:0}
-.zeile .n{font-family:'Zilla Slab',Georgia,serif;font-size:27px;font-weight:700;line-height:1.12}
+.zeile .n{font-family:'Zilla Slab',Georgia,serif;font-size:26px;font-weight:700;line-height:1.12}
 .zeile .d{display:block;font-family:'Figtree',system-ui,sans-serif;font-size:17px;font-weight:400;color:var(--text);line-height:1.3;margin-top:1px}
 .zeile .p{font-size:26px;font-weight:800;white-space:nowrap}
 .v{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 5px;border-radius:9999px;background:var(--sand);color:var(--kruste);font-family:'Figtree',system-ui,sans-serif;font-size:13px;font-weight:800;margin-left:8px;vertical-align:4px}
+.v.neu{background:var(--tomate);color:var(--papier);letter-spacing:.06em}
 .s1-unten{display:flex;justify-content:space-between;gap:24px;font-size:20px;color:var(--text)}
 .s1-unten .v{margin:0 6px 0 0;vertical-align:2px}
 
@@ -161,7 +162,7 @@ p,h1,h2,h3{margin:0}
 const DATEN = {
   telefon: '0461 96582',
   vorbestellenAb: 15, // ab so vielen Brötchen bitte am Vortag bestellen
-  // Brötchenkarte (halbe Brötchen, außer „Ganze Brötchen“). v: 1 = vegetarisch, 2 = vegan
+  // Brötchenkarte (halbe Brötchen, außer „Ganze Brötchen“). v: 1 = vegetarisch, 2 = vegan, neu: 1 = „Neu“-Marke
   karte: [
     { gruppe: 'Fleisch & Wurst', spalte: 1, belaege: [
       ['Thüringer Mett', 'mit Zwiebeln', '2,20'],
@@ -193,6 +194,7 @@ const DATEN = {
     { gruppe: 'Ganze Brötchen', spalte: 3, belaege: [
       ['Frikadellenbrötchen', 'mit Remoulade', '3,90'],
       ['Schnitzelbrötchen', 'mit Remoulade', '4,40'],
+      ['Leberkäsebrötchen', 'mit Senfsauce & gebratenen Zwiebeln', '4,50', {neu:1}],
       ['Cordon-Bleu-Brötchen', 'mit Remoulade', '5,00'] ]}
   ],
   // Fotos links auf Bildschirm 1 (wechseln alle 7 Sekunden)
@@ -213,7 +215,7 @@ const DATEN = {
   mittagPreis: '9,00',
   mittag: [
     ['2027-01-04','Hackbraten','mit gestovten Bohnen, Salzkartoffeln und Sauce'],
-    ['2027-01-05','Schnitzel Wiener, Jäger, Zigeuner oder Hollandaise','mit Bratkartoffeln und kleinem Beilagensalat'],
+    ['2027-01-05','Schnitzel Wiener, Hollandaise oder mit Bratensauce','mit Bratkartoffeln und Rotkohl'],
     ['2027-01-06','Grünkohl','mit Kassler, Kochwurst, Bratkartoffeln und Senf'],
     ['2027-01-07','Rinderleber','mit Kartoffelpüree, Zwiebeln und Apfelmus'],
     ['2027-01-08','Dicke Rippe','mit Salzkartoffeln, Rotkohl und Sauce'],
@@ -225,7 +227,7 @@ const DATEN = {
     ['2027-01-18','Cordon bleu','mit Kartoffelgratin, Erbsen und Wurzeln'],
     ['2027-01-19','Bifteki gefüllt mit Feta','mit Tomatenreis, Krautsalat und Tzatziki'],
     ['2027-01-20','Rinderroulade','mit Salzkartoffeln, Rotkohl und Sauce'],
-    ['2027-01-21','Schnitzel','mit Bratkartoffeln, Speckbohnen und Remoulade'],
+    ['2027-01-21','Schnitzel Wiener, Jäger, Zigeuner oder Hollandaise','mit Bratkartoffeln, Speckbohnen und Remoulade'],
     ['2027-01-22','Erbsensuppe mit Wiener Würstchen','','7,00'],
     ['2027-01-25','Schaschlikspieß','mit Reis und Sauce'],
     ['2027-01-26','Rindergulasch','mit Spätzle und Rotkohl'],
@@ -344,7 +346,7 @@ function baueKarte(){
     let h = '<div class="gruppe"><p class="label">' + esc(g.gruppe) + '</p>';
     g.belaege.forEach(([n, d, p, o]) => {
       o = o || {};
-      h += '<div class="zeile"><p class="n">' + esc(n) + vMarke(o.v) +
+      h += '<div class="zeile"><p class="n">' + esc(n) + vMarke(o.v) + (o.neu ? '<span class="v neu">NEU</span>' : '') +
         (d ? '<span class="d">' + esc(d) + '</span>' : '') + '</p><p class="p">' + esc(p) + ' €</p></div>';
     });
     sp[g.spalte] += h + '</div>';
@@ -362,7 +364,7 @@ function baueKarte(){
     '<section class="s1-rechts">' +
       '<div class="s1-kopf"><div><p class="label">Brötchenservice Rude · halbe Brötchen</p><h1 class="z">Belegte Brötchen & Schnitten</h1></div>' +
         '<div class="status"><i></i><span id="status"></span></div></div>' +
-      '<div class="sorten"><span>Weizenbrötchen</span><span>Bauernbrötchen <b>+0,10 €</b></span><span>Mehrkorn <b>+0,20 €</b></span></div>' +
+      '<div class="sorten"><span>Weizenbrötchen</span><span>Bauernbrötchen <b>+0,10 €</b></span><span>Mehrkorn <b>+0,20 €</b></span><span style="margin-left:auto">Gern auch ohne Zwiebeln oder ohne Butter.</span></div>' +
       '<div class="spalten"><div>' + sp[1] + '</div><div>' + sp[2] + '</div><div>' + sp[3] + '</div></div>' +
       '<div class="s1-unten"><span><span class="v">v</span>vegetarisch · Allergene? Frag uns an der Theke.</span><span>Mittagstisch Mo–Fr 11–13 Uhr · ' + DATEN.mittagPreis + ' €</span></div>' +
     '</section>' +
